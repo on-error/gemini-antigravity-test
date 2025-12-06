@@ -1,0 +1,52 @@
+# General
+.DS_Store
+.vscode/
+.idea/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Build Outputs
+dist/
+build/
+coverage/
+
+# Logs
+*.log
+logs/
+
+# Databases
+*.sqlite
+*.db
+
+# Project Specific
+# rag-gemini
+chroma/
+chroma_data/
+rate-limits.sqlite
+
+# ai-interview-platform
+uploads/
+
+# devhub
+combined.log
+error.log
+
+ai-interview-platform/backend/.env
+ai-interview-platform/frontend/.env
+ai-interview-platform/backend/node_modules/
+ai-interview-platform/frontend/node_modules/
+
+devhub/backend/.env
+devhub/frontend/.env
+devhub/backend/node_modules/
+devhub/frontend/node_modules/
+

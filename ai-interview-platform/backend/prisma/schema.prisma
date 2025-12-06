@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  createdAt DateTime @default(now())
+  interviews Interview[]
+}
+
+model Interview {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  resumeText  String
+  status      String   @default("PENDING") // PENDING, IN_PROGRESS, COMPLETED
+  createdAt   DateTime @default(now())
+  rounds      Round[]
+}
+
+model Round {
+  id          String   @id @default(uuid())
+  interviewId String
+  interview   Interview @relation(fields: [interviewId], references: [id])
+  type        String   // FRONTEND, BACKEND, etc.
+  order       Int
+  status      String   @default("PENDING")
+  questions   Question[]
+}
+
+model Question {
+  id          String   @id @default(uuid())
+  roundId     String
+  round       Round    @relation(fields: [roundId], references: [id])
+  text        String
+  aiResponse  String?
+  answer      Answer?
+  createdAt   DateTime @default(now())
+}
+
+model Answer {
+  id          String   @id @default(uuid())
+  questionId  String   @unique
+  question    Question @relation(fields: [questionId], references: [id])
+  audioUrl    String?
+  transcript  String?
+  feedback    String?
+  score       Int?
+  createdAt   DateTime @default(now())
+}
